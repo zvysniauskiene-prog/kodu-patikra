@@ -1,12 +1,12 @@
 [
-  {"celex":"02014R0833-20260717","name":"Reglamento (ES) Nr. 833/2014 konsoliduota redakcija","language":"LT","kind":"consolidated","effective_date":"2026-07-17"},
-  {"celex":"32026R1848","name":"Tarybos reglamentas (ES) 2026/1848","language":"LT","kind":"amendment","effective_date":"2026-07-24"},
-  {"celex":"32026R0506","name":"Tarybos reglamentas (ES) 2026/506 (20 paketas)","language":"LT","kind":"amendment","effective_date":"2026-04-24"},
-  {"celex":"32026R0506R(01)","name":"Reglamento (ES) 2026/506 klaidų ištaisymas","language":"LT","kind":"corrigendum","effective_date":"2026-04-30"},
-  {"celex":"32025R2033","name":"Tarybos reglamentas (ES) 2025/2033 (19 paketas)","language":"LT","kind":"amendment","effective_date":"2025-10-24"},
-  {"celex":"32025R1494","name":"Tarybos reglamentas (ES) 2025/1494 (18 paketas)","language":"LT","kind":"amendment","effective_date":"2025-07-20"},
-  {"celex":"32025R0932","name":"Tarybos reglamentas (ES) 2025/932 (17 paketas)","language":"LT","kind":"amendment","effective_date":"2025-05-21"},
-  {"celex":"32025R0395","name":"Tarybos reglamentas (ES) 2025/395 (16 paketas)","language":"LT","kind":"amendment","effective_date":"2025-02-25"},
-  {"celex":"32024R1745","name":"Tarybos reglamentas (ES) 2024/1745 (14 paketas)","language":"LT","kind":"amendment","effective_date":"2024-06-25"},
-  {"celex":"32023R2878","name":"Tarybos reglamentas (ES) 2023/2878 (12 paketas)","language":"LT","kind":"amendment","effective_date":"2023-12-19"}
+ {"celex":"02014R0833-20260717","name":"Reglamento (ES) Nr. 833/2014 konsoliduota redakcija","language":"LT"},
+ {"celex":"32026R1848","name":"Tarybos reglamentas (ES) 2026/1848","language":"LT"},
+ {"celex":"32026R0506","name":"Tarybos reglamentas (ES) 2026/506","language":"LT"},
+ {"celex":"32026R0506R(01)","name":"Reglamento (ES) 2026/506 klaidų ištaisymas","language":"LT"},
+ {"celex":"32025R2033","name":"Tarybos reglamentas (ES) 2025/2033","language":"LT"},
+ {"celex":"32025R1494","name":"Tarybos reglamentas (ES) 2025/1494","language":"LT"},
+ {"celex":"32025R0932","name":"Tarybos reglamentas (ES) 2025/932","language":"LT"},
+ {"celex":"32025R0395","name":"Tarybos reglamentas (ES) 2025/395","language":"LT"},
+ {"celex":"32024R1745","name":"Tarybos reglamentas (ES) 2024/1745","language":"LT"},
+ {"celex":"32023R2878","name":"Tarybos reglamentas (ES) 2023/2878","language":"LT"}
 ]

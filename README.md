@@ -1,20 +1,11 @@
-# CN kodų sankcijų tikrintuvas – pagrindinis variantas
+# Proverka kodov Zarina – CN kodų patikra
 
-Viešai internete diegiama FastAPI sistema, skirta pirminei CN kodų patikrai.
+Versija 2.0 palaiko vienalaikius statusus: DUAL USE LV, DUAL USE LT, MANUFACTURERS ir 7KP. Masinė patikra priima CSV, XLSX, PDF, DOCX, JPG, JPEG ir PNG.
 
-## Teisinė bazė
-Sistemoje įrašytas 2026-08-06 teisinių šaltinių momentinis sąrašas: Reglamento (ES) Nr. 833/2014 konsoliduota redakcija 2026-07-17, pakeitimas 2026/1848, 20–12 sankcijų paketų aktai ir 2026/506 klaidų ištaisymas. EUR-Lex dokumentai stebimi pagal CELEX; pasikeitus turiniui taisyklės neperrašomos automatiškai, o sukuriamas peržiūros signalas.
+## Kasdienis atnaujinimas
 
-## Paleidimas
-```bash
-cp .env.example .env
-docker build -t cn-checker .
-docker run --env-file .env -p 8000:8000 cn-checker
-```
-Atidarykite http://localhost:8000.
+Kasdien 02:00 UTC tikrinami EUR-Lex dokumentų kontroliniai hash. Jei nustatytas `PROJECT_RULES_API_URL`, taip pat parsisiunčiamas patvirtintas JSON taisyklių rinkinys ir atominiu būdu pakeičiamos taisyklės.
 
-## Viešas diegimas
-Paruoštas `render.yaml`. GitHub saugyklą prijunkite prie Render kaip Blueprint. Viešai sistemai būtina pakeisti `ADMIN_TOKEN`, naudoti nuolatinį diską arba PostgreSQL ir įjungti atsargines kopijas.
+API atsakymo forma: `{"rules":[{"priority":40,"group_name":"DUAL USE LT","match_type":"prefix","cn_pattern":"842230","result_code":"DUAL_USE_LT","label":"DUAL USE LT","description":"...","legal_basis":"...","requires_technical_review":true,"active":true,"source_id":"LT512","source_version":"2025-12-29"}]}`.
 
-## Taisyklių duomenys
-`data/rules.csv` turi tik pradinę demonstracinę struktūrą. Teisiškai patikimam darbui administratorius privalo importuoti pilnus patvirtintus DUAL USE LV, MANUFACTURERS, DUAL USE LT ir 7KP sąrašus bei jų `ex` apimtį. Sistema sąmoningai nekuria sankcijų taisyklių vien iš EUR-Lex teksto be žmogaus patvirtinimo.
+Svarbu: privatus ChatGPT projektas nėra tiesioginis viešas API šaltinis. Reikia publikuoti patvirtintą taisyklių endpointą (pvz., GitHub raw JSON, Supabase, jūsų FastAPI ar kitas autentifikuotas URL) ir Render aplinkoje įrašyti `PROJECT_RULES_API_URL` bei, jei reikia, `PROJECT_RULES_API_TOKEN`.

@@ -1,0 +1,195 @@
+2026-08-06T13:07:45.386005124Z ==> Cloning from https://github.com/zvysniauskiene-prog/kodu-patikra
+2026-08-06T13:07:45.673013447Z ==> Checking out commit dad85e95b2398a768d641549d79d193a027cc917 in branch main
+2026-08-06T13:07:46.824702128Z #1 [internal] load build definition from Dockerfile
+2026-08-06T13:07:46.824714252Z #1 transferring dockerfile: 243B done
+2026-08-06T13:07:46.82471547Z #1 DONE 0.0s
+2026-08-06T13:07:46.824716221Z 
+2026-08-06T13:07:46.824718021Z #2 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-08-06T13:07:47.444867269Z #2 ...
+2026-08-06T13:07:47.444886417Z 
+2026-08-06T13:07:47.444888377Z #3 [auth] library/python:pull render-prod/docker-mirror-repository/library/python:pull token for us-west1-docker.pkg.dev
+2026-08-06T13:07:47.44489054Z #3 DONE 0.0s
+2026-08-06T13:07:47.594988177Z 
+2026-08-06T13:07:47.595007315Z #2 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-08-06T13:07:49.016776568Z #2 DONE 2.3s
+2026-08-06T13:07:49.190065682Z 
+2026-08-06T13:07:49.190076836Z #4 [internal] load .dockerignore
+2026-08-06T13:07:49.190077877Z #4 transferring context: 2B done
+2026-08-06T13:07:49.190078699Z #4 DONE 0.0s
+2026-08-06T13:07:49.190079632Z 
+2026-08-06T13:07:49.190080861Z #5 [internal] load build context
+2026-08-06T13:07:49.190082425Z #5 transferring context: 52.82kB done
+2026-08-06T13:07:49.190083219Z #5 DONE 0.0s
+2026-08-06T13:07:49.190083975Z 
+2026-08-06T13:07:49.190085524Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:646fb0bca3dd3ea1bcc6feb72c17ed16eed6e10cffc732fcc1478bd3e7f02d7b
+2026-08-06T13:07:49.190095612Z #6 resolve docker.io/library/python:3.12-slim@sha256:646fb0bca3dd3ea1bcc6feb72c17ed16eed6e10cffc732fcc1478bd3e7f02d7b done
+2026-08-06T13:07:50.561477507Z #6 extracting sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d
+2026-08-06T13:07:50.772490983Z #6 extracting sha256:26c307b5e35a59ce911f5fde5b9458120ec8734e831ea2da5649a9ad14abfd3d 0.4s done
+2026-08-06T13:07:50.772497683Z #6 DONE 1.7s
+2026-08-06T13:07:50.923260615Z 
+2026-08-06T13:07:50.923278081Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:646fb0bca3dd3ea1bcc6feb72c17ed16eed6e10cffc732fcc1478bd3e7f02d7b
+2026-08-06T13:07:50.923279939Z #6 extracting sha256:5a31db4cd47898e862a567028aa41f7a11d814cf69be6904173402a8b8eac5cb
+2026-08-06T13:07:51.018621044Z #6 extracting sha256:5a31db4cd47898e862a567028aa41f7a11d814cf69be6904173402a8b8eac5cb 0.2s done
+2026-08-06T13:07:51.01863882Z #6 DONE 2.0s
+2026-08-06T13:07:51.169310053Z 
+2026-08-06T13:07:51.169321681Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:646fb0bca3dd3ea1bcc6feb72c17ed16eed6e10cffc732fcc1478bd3e7f02d7b
+2026-08-06T13:07:51.16932415Z #6 extracting sha256:c85ad0bcaca895afa08053538ec1ea7642c7e9e05f5684d18e3627a2316ca8ae
+2026-08-06T13:07:51.260319127Z #6 extracting sha256:c85ad0bcaca895afa08053538ec1ea7642c7e9e05f5684d18e3627a2316ca8ae 0.2s done
+2026-08-06T13:07:51.260336216Z #6 DONE 2.2s
+2026-08-06T13:07:51.423856574Z 
+2026-08-06T13:07:51.423878414Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:646fb0bca3dd3ea1bcc6feb72c17ed16eed6e10cffc732fcc1478bd3e7f02d7b
+2026-08-06T13:07:51.423880316Z #6 extracting sha256:b3c7a9bdb4f2a30d0a1358438d1539c06b86da99135cfd9d92756863cc87ae18 done
+2026-08-06T13:07:51.423881138Z #6 DONE 2.2s
+2026-08-06T13:07:51.423882025Z 
+2026-08-06T13:07:51.423883306Z #7 [2/5] WORKDIR /app
+2026-08-06T13:07:51.423884354Z #7 DONE 0.0s
+2026-08-06T13:07:51.423885341Z 
+2026-08-06T13:07:51.423886558Z #8 [3/5] COPY requirements.txt .
+2026-08-06T13:07:51.423887521Z #8 DONE 0.0s
+2026-08-06T13:07:51.423888224Z 
+2026-08-06T13:07:51.423889289Z #9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+2026-08-06T13:07:52.289734666Z #9 1.016 Collecting fastapi==0.116.1 (from -r requirements.txt (line 1))
+2026-08-06T13:07:52.39395432Z #9 1.061   Downloading fastapi-0.116.1-py3-none-any.whl.metadata (28 kB)
+2026-08-06T13:07:52.393960961Z #9 1.083 Collecting uvicorn==0.35.0 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:52.393962026Z #9 1.094   Downloading uvicorn-0.35.0-py3-none-any.whl.metadata (6.5 kB)
+2026-08-06T13:07:52.393962805Z #9 1.103 Collecting jinja2==3.1.6 (from -r requirements.txt (line 3))
+2026-08-06T13:07:52.393963561Z #9 1.114   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-08-06T13:07:52.393964417Z #9 1.121 Collecting python-multipart==0.0.20 (from -r requirements.txt (line 4))
+2026-08-06T13:07:52.516282124Z #9 1.132   Downloading python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+2026-08-06T13:07:52.516295763Z #9 1.193 Collecting pydantic==2.11.7 (from -r requirements.txt (line 5))
+2026-08-06T13:07:52.516296803Z #9 1.204   Downloading pydantic-2.11.7-py3-none-any.whl.metadata (67 kB)
+2026-08-06T13:07:52.516297617Z #9 1.243 Collecting requests==2.32.4 (from -r requirements.txt (line 6))
+2026-08-06T13:07:52.622481582Z #9 1.254   Downloading requests-2.32.4-py3-none-any.whl.metadata (4.9 kB)
+2026-08-06T13:07:52.622497307Z #9 1.264 Collecting beautifulsoup4==4.13.4 (from -r requirements.txt (line 7))
+2026-08-06T13:07:52.622499194Z #9 1.275   Downloading beautifulsoup4-4.13.4-py3-none-any.whl.metadata (3.8 kB)
+2026-08-06T13:07:52.622500549Z #9 1.285 Collecting apscheduler==3.11.0 (from -r requirements.txt (line 8))
+2026-08-06T13:07:52.622501696Z #9 1.297   Downloading APScheduler-3.11.0-py3-none-any.whl.metadata (6.4 kB)
+2026-08-06T13:07:52.62250296Z #9 1.310 Collecting openpyxl==3.1.5 (from -r requirements.txt (line 9))
+2026-08-06T13:07:52.622504188Z #9 1.321   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+2026-08-06T13:07:52.622505434Z #9 1.338 Collecting starlette<0.48.0,>=0.40.0 (from fastapi==0.116.1->-r requirements.txt (line 1))
+2026-08-06T13:07:52.622506792Z #9 1.349   Downloading starlette-0.47.3-py3-none-any.whl.metadata (6.2 kB)
+2026-08-06T13:07:52.728276945Z #9 1.369 Collecting typing-extensions>=4.8.0 (from fastapi==0.116.1->-r requirements.txt (line 1))
+2026-08-06T13:07:52.728292586Z #9 1.380   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-08-06T13:07:52.728294118Z #9 1.391 Collecting click>=7.0 (from uvicorn==0.35.0->uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:52.728295533Z #9 1.402   Downloading click-8.4.2-py3-none-any.whl.metadata (2.6 kB)
+2026-08-06T13:07:52.728296783Z #9 1.407 Collecting h11>=0.8 (from uvicorn==0.35.0->uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:52.72829785Z #9 1.419   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-08-06T13:07:52.728298953Z #9 1.444 Collecting MarkupSafe>=2.0 (from jinja2==3.1.6->-r requirements.txt (line 3))
+2026-08-06T13:07:52.728300643Z #9 1.455   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-08-06T13:07:52.896289383Z #9 1.461 Collecting annotated-types>=0.6.0 (from pydantic==2.11.7->-r requirements.txt (line 5))
+2026-08-06T13:07:52.896296984Z #9 1.472   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+2026-08-06T13:07:53.121335651Z #9 1.848 Collecting pydantic-core==2.33.2 (from pydantic==2.11.7->-r requirements.txt (line 5))
+2026-08-06T13:07:53.228494961Z #9 1.859   Downloading pydantic_core-2.33.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+2026-08-06T13:07:53.228508739Z #9 1.868 Collecting typing-inspection>=0.4.0 (from pydantic==2.11.7->-r requirements.txt (line 5))
+2026-08-06T13:07:53.228515536Z #9 1.879   Downloading typing_inspection-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+2026-08-06T13:07:53.228519019Z #9 1.934 Collecting charset_normalizer<4,>=2 (from requests==2.32.4->-r requirements.txt (line 6))
+2026-08-06T13:07:53.228520365Z #9 1.945   Downloading charset_normalizer-3.4.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (41 kB)
+2026-08-06T13:07:53.228521497Z #9 1.955 Collecting idna<4,>=2.5 (from requests==2.32.4->-r requirements.txt (line 6))
+2026-08-06T13:07:53.33028256Z #9 1.967   Downloading idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+2026-08-06T13:07:53.33029605Z #9 1.982 Collecting urllib3<3,>=1.21.1 (from requests==2.32.4->-r requirements.txt (line 6))
+2026-08-06T13:07:53.330297575Z #9 1.992   Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+2026-08-06T13:07:53.330298414Z #9 2.004 Collecting certifi>=2017.4.17 (from requests==2.32.4->-r requirements.txt (line 6))
+2026-08-06T13:07:53.330299221Z #9 2.015   Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+2026-08-06T13:07:53.330299989Z #9 2.025 Collecting soupsieve>1.2 (from beautifulsoup4==4.13.4->-r requirements.txt (line 7))
+2026-08-06T13:07:53.330300845Z #9 2.036   Downloading soupsieve-2.9.1-py3-none-any.whl.metadata (4.6 kB)
+2026-08-06T13:07:53.3303016Z #9 2.046 Collecting tzlocal>=3.0 (from apscheduler==3.11.0->-r requirements.txt (line 8))
+2026-08-06T13:07:53.330302398Z #9 2.057   Downloading tzlocal-5.4.4-py3-none-any.whl.metadata (7.7 kB)
+2026-08-06T13:07:53.444118844Z #9 2.063 Collecting et-xmlfile (from openpyxl==3.1.5->-r requirements.txt (line 9))
+2026-08-06T13:07:53.444135035Z #9 2.074   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+2026-08-06T13:07:53.444136553Z #9 2.091 Collecting httptools>=0.6.3 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.444138601Z #9 2.102   Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-08-06T13:07:53.444139399Z #9 2.111 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.444140238Z #9 2.122   Downloading python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+2026-08-06T13:07:53.444141048Z #9 2.141 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.444141842Z #9 2.152   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-08-06T13:07:53.444142826Z #9 2.171 Collecting uvloop>=0.15.1 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.560141561Z #9 2.182   Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+2026-08-06T13:07:53.560155729Z #9 2.222 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.560157181Z #9 2.233   Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-08-06T13:07:53.560158242Z #9 2.287 Collecting websockets>=10.4 (from uvicorn[standard]==0.35.0->-r requirements.txt (line 2))
+2026-08-06T13:07:53.661071445Z #9 2.298   Downloading websockets-17.0.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+2026-08-06T13:07:53.66108758Z #9 2.318 Collecting anyio<5,>=3.6.2 (from starlette<0.48.0,>=0.40.0->fastapi==0.116.1->-r requirements.txt (line 1))
+2026-08-06T13:07:53.66109146Z #9 2.329   Downloading anyio-4.14.2-py3-none-any.whl.metadata (4.6 kB)
+2026-08-06T13:07:53.661092609Z #9 2.363 Downloading fastapi-0.116.1-py3-none-any.whl (95 kB)
+2026-08-06T13:07:53.661093364Z #9 2.376 Downloading uvicorn-0.35.0-py3-none-any.whl (66 kB)
+2026-08-06T13:07:53.661100072Z #9 2.388 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-08-06T13:07:53.776971759Z #9 2.401 Downloading python_multipart-0.0.20-py3-none-any.whl (24 kB)
+2026-08-06T13:07:53.776981572Z #9 2.412 Downloading pydantic-2.11.7-py3-none-any.whl (444 kB)
+2026-08-06T13:07:53.776982826Z #9 2.435 Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+2026-08-06T13:07:53.776983661Z #9 2.446 Downloading beautifulsoup4-4.13.4-py3-none-any.whl (187 kB)
+2026-08-06T13:07:53.776984426Z #9 2.459 Downloading APScheduler-3.11.0-py3-none-any.whl (64 kB)
+2026-08-06T13:07:53.776985201Z #9 2.470 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+2026-08-06T13:07:53.776986438Z #9 2.486 Downloading pydantic_core-2.33.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+2026-08-06T13:07:53.879209834Z #9 2.503    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 118.4 MB/s eta 0:00:00
+2026-08-06T13:07:53.879225238Z #9 2.515 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-08-06T13:07:53.879231443Z #9 2.526 Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+2026-08-06T13:07:53.879234093Z #9 2.537 Downloading charset_normalizer-3.4.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+2026-08-06T13:07:53.87923498Z #9 2.548 Downloading click-8.4.2-py3-none-any.whl (119 kB)
+2026-08-06T13:07:53.879235766Z #9 2.560 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-08-06T13:07:53.879237076Z #9 2.571 Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (523 kB)
+2026-08-06T13:07:53.879237853Z #9 2.584 Downloading idna-3.18-py3-none-any.whl (65 kB)
+2026-08-06T13:07:53.879238614Z #9 2.595 Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-08-06T13:07:53.879239407Z #9 2.606 Downloading python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+2026-08-06T13:07:53.992372803Z #9 2.617 Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+2026-08-06T13:07:53.992387492Z #9 2.621    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 239.1 MB/s eta 0:00:00
+2026-08-06T13:07:53.992389306Z #9 2.632 Downloading soupsieve-2.9.1-py3-none-any.whl (37 kB)
+2026-08-06T13:07:53.992390457Z #9 2.643 Downloading starlette-0.47.3-py3-none-any.whl (72 kB)
+2026-08-06T13:07:53.992391821Z #9 2.654 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-08-06T13:07:53.992393089Z #9 2.666 Downloading typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+2026-08-06T13:07:53.992394024Z #9 2.677 Downloading tzlocal-5.4.4-py3-none-any.whl (18 kB)
+2026-08-06T13:07:53.992395247Z #9 2.688 Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+2026-08-06T13:07:53.992396335Z #9 2.699 Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+2026-08-06T13:07:54.094207123Z #9 2.719    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 226.6 MB/s eta 0:00:00
+2026-08-06T13:07:54.094218703Z #9 2.731 Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+2026-08-06T13:07:54.094220475Z #9 2.743 Downloading websockets-17.0.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (220 kB)
+2026-08-06T13:07:54.094221723Z #9 2.755 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+2026-08-06T13:07:54.094222693Z #9 2.766 Downloading anyio-4.14.2-py3-none-any.whl (125 kB)
+2026-08-06T13:07:54.094228756Z #9 2.821 Installing collected packages: websockets, uvloop, urllib3, tzlocal, typing-extensions, soupsieve, pyyaml, python-multipart, python-dotenv, MarkupSafe, idna, httptools, h11, et-xmlfile, click, charset_normalizer, certifi, annotated-types, uvicorn, typing-inspection, requests, pydantic-core, openpyxl, jinja2, beautifulsoup4, apscheduler, anyio, watchfiles, starlette, pydantic, fastapi
+2026-08-06T13:07:55.358165824Z #9 4.085 Successfully installed MarkupSafe-3.0.3 annotated-types-0.8.0 anyio-4.14.2 apscheduler-3.11.0 beautifulsoup4-4.13.4 certifi-2026.7.22 charset_normalizer-3.4.9 click-8.4.2 et-xmlfile-2.0.0 fastapi-0.116.1 h11-0.16.0 httptools-0.8.0 idna-3.18 jinja2-3.1.6 openpyxl-3.1.5 pydantic-2.11.7 pydantic-core-2.33.2 python-dotenv-1.2.2 python-multipart-0.0.20 pyyaml-6.0.3 requests-2.32.4 soupsieve-2.9.1 starlette-0.47.3 typing-extensions-4.16.0 typing-inspection-0.4.2 tzlocal-5.4.4 urllib3-2.7.0 uvicorn-0.35.0 uvloop-0.22.1 watchfiles-1.2.0 websockets-17.0.1
+2026-08-06T13:07:55.547210826Z #9 4.085 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-08-06T13:07:55.54722003Z #9 4.124 
+2026-08-06T13:07:55.547221701Z #9 4.124 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+2026-08-06T13:07:55.547223283Z #9 4.124 [notice] To update, run: pip install --upgrade pip
+2026-08-06T13:07:55.790705093Z #9 DONE 4.5s
+2026-08-06T13:07:55.902007522Z 
+2026-08-06T13:07:55.902023279Z #10 [5/5] COPY . .
+2026-08-06T13:07:55.902024543Z #10 DONE 0.1s
+2026-08-06T13:07:56.05296399Z 
+2026-08-06T13:07:56.05298405Z #11 exporting to image
+2026-08-06T13:07:56.052986244Z #11 exporting layers
+2026-08-06T13:07:56.266838625Z #11 exporting layers 0.4s done
+2026-08-06T13:07:56.424784234Z #11 pushing layers
+2026-08-06T13:07:57.836068595Z #11 pushing layers 1.6s done
+2026-08-06T13:07:57.958888972Z #11 DONE 2.1s
+2026-08-06T13:07:57.958904661Z 
+2026-08-06T13:07:57.958906775Z #12 exporting cache to registry
+2026-08-06T13:07:57.958908331Z #12 sending cache export
+2026-08-06T13:07:58.701985163Z #12 sending cache export 2.4s done
+2026-08-06T13:07:58.708271714Z #12 DONE 2.4s
+2026-08-06T13:08:00.245352289Z ==> Deploying...
+2026-08-06T13:08:00.363378697Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-08-06T13:15:33.218035972Z INFO:     Started server process [7]
+2026-08-06T13:15:33.218063065Z INFO:     Waiting for application startup.
+2026-08-06T13:15:34.446499623Z INFO:     Application startup complete.
+2026-08-06T13:15:34.446898395Z INFO:     Uvicorn running on http://0.0.0.0:10000 (Press CTRL+C to quit)
+2026-08-06T13:20:53.736586312Z ==> No open ports detected, continuing to scan...
+2026-08-06T13:20:54.027460315Z ==> Docs on specifying a port: https://render.com/docs/web-services#port-binding
+2026-08-06T13:20:54.21847901Z INFO:     127.0.0.1:33486 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+2026-08-06T13:21:01.694277414Z INFO:     10.31.126.2:0 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+2026-08-06T13:21:01.766976232Z INFO:     10.31.126.2:0 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+2026-08-06T13:21:01.936379034Z INFO:     10.31.126.2:0 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+2026-08-06T13:21:01.940832014Z INFO:     10.29.8.3:0 - "GET / HTTP/1.1" 200 OK
+2026-08-06T13:21:02.102183023Z INFO:     10.29.8.3:0 - "GET / HTTP/1.1" 200 OK
+2026-08-06T13:21:02.102821953Z INFO:     10.28.225.130:0 - "GET /static/style.css HTTP/1.1" 200 OK
+2026-08-06T13:21:02.119744302Z INFO:     10.29.8.3:0 - "GET /static/app.js HTTP/1.1" 200 OK
+2026-08-06T13:21:02.283078637Z INFO:     10.29.8.3:0 - "GET /api/eurlex/status HTTP/1.1" 200 OK
+2026-08-06T13:21:02.423133234Z INFO:     10.29.8.3:0 - "GET /api/eurlex/status HTTP/1.1" 200 OK
+2026-08-06T13:21:02.890886454Z ==> Your service is live 🎉
+2026-08-06T13:21:02.940629108Z INFO:     10.29.8.3:0 - "GET / HTTP/1.1" 200 OK
+2026-08-06T13:21:03.411338793Z ==> 
+2026-08-06T13:21:03.415374876Z ==> ///////////////////////////////////////////////////////////
+2026-08-06T13:21:03.418880676Z ==> 
+2026-08-06T13:21:03.422469698Z ==> Available at your primary URL https://kodu-patikra.onrender.com
+2026-08-06T13:21:03.425765002Z ==> 
+2026-08-06T13:21:03.429617611Z ==> ///////////////////////////////////////////////////////////
+2026-08-06T13:21:30.028167875Z INFO:     10.28.225.130:0 - "POST /api/check HTTP/1.1" 200 OK

@@ -1,6 +1,5 @@
-priority,group_name,match_type,cn_pattern,result_code,label,description,legal_basis,requires_technical_review,active
-10,NON DUAL,prefix,00000000,NON_DUAL,NON DUAL,papildomų sankcinių veiksmų nėra,,false,false
-20,7KP,prefix,84713000,7KP,7KP,rašome customs@caspian.lt,vidinė taisyklė,true,true
-30,MANUFACTURERS,prefix,83024200,MANUFACTURERS,MANUFACTURERS,reikalinga gamintojo deklaracija / papildomi dokumentai (sankcija RUS),Reglamentas (ES) Nr. 833/2014,false,true
-40,DUAL USE LT,prefix,85285210,DUAL_USE_LT,DUAL USE LT,nevykstame per LT išorinį pasienį,LRV nutarimas Nr. 512,false,true
-50,DUAL USE LV,prefix,85423100,DUAL_USE_LV,DUAL USE LV,tranzitas per RU/BY draudžiamas,Reglamentas (ES) Nr. 833/2014 VII priedas / 2a str.,true,true
+priority,group_name,match_type,cn_pattern,result_code,label,description,legal_basis,requires_technical_review,active,source_id,source_version
+30,MANUFACTURERS,prefix,842230,MANUFACTURERS,MANUFACTURERS,reikalinga gamintojo deklaracija; prekė negali būti skirta Rusijai ar naudojimui Rusijoje,Reglamentas (ES) Nr. 833/2014 XXIII priedas / 3k str.,false,true,EU833-XXIII,2026-07-17
+40,DUAL USE LT,prefix,842230,DUAL_USE_LT,DUAL USE LT,nevykstame per LT išorinį pasienį,LRV nutarimas Nr. 512 su pakeitimais,true,true,LT512,2025-12-29
+20,7KP,prefix,84713000,7KP,7KP,rašome customs@caspian.lt,vidinė patvirtinta taisyklė,true,true,7KP,approved
+50,DUAL USE LV,prefix,85423100,DUAL_USE_LV,DUAL USE LV,tranzitas per RU/BY draudžiamas,Reglamentas (ES) Nr. 833/2014 VII priedas / 2a str.,true,true,EU833-VII,2026-07-17

@@ -1,6 +1,6 @@
 from .db import connect, normalize_cn
 
-SEVERITY = {"NON_DUAL": 0, "7KP": 1, "MANUFACTURERS": 2, "DUAL_USE_LT": 3, "DUAL_USE_LV": 4}
+ORDER = ["DUAL_USE_LV", "DUAL_USE_LT", "MANUFACTURERS", "7KP"]
 ROUTE_RU_BY = {"RU", "BY", "RU_BY"}
 
 
@@ -9,31 +9,67 @@ def check_code(raw_cn: str, description: str = "", destination: str = "", route:
     destination = (destination or "").strip().upper()
     route = (route or "").strip().upper()
     with connect() as con:
-        rules = con.execute(
+        rows = con.execute(
             """SELECT * FROM rules WHERE active=1 AND (
                 (match_type='exact' AND cn_pattern=?) OR
                 (match_type='prefix' AND ? LIKE cn_pattern || '%')
             ) ORDER BY priority DESC, LENGTH(cn_pattern) DESC""", (cn, cn)
         ).fetchall()
-    matches = [dict(r) for r in rules]
-    if not matches:
-        return _result(cn, "NON_DUAL", "NON DUAL", "papildomų sankcinių veiksmų pagal įkeltus sąrašus nerasta", "", False, [], description, destination, route)
 
-    winner = max(matches, key=lambda r: (SEVERITY.get(r["result_code"], 1), r["priority"], len(r["cn_pattern"])))
-    needs_review = any(bool(r["requires_technical_review"]) for r in matches)
-    action = winner["description"]
-    if winner["result_code"] == "DUAL_USE_LV" and route not in ROUTE_RU_BY:
-        action = "kodas pažymėtas DUAL USE LV; draudimas aktualus pasirinkus tranzitą per RU/BY"
-        needs_review = True
-    return _result(cn, winner["result_code"], winner["label"], action, winner["legal_basis"] or "", needs_review, matches, description, destination, route)
+    matches = [dict(r) for r in rows]
+    grouped = {}
+    for rule in matches:
+        grouped.setdefault(rule["result_code"], rule)
+
+    statuses = []
+    for code in ORDER:
+        rule = grouped.get(code)
+        if not rule:
+            continue
+        action = rule["description"]
+        review = bool(rule["requires_technical_review"])
+        applicable = True
+        if code == "DUAL_USE_LV" and route and route not in ROUTE_RU_BY:
+            action = "Kodas yra DUAL USE LV sąraše; tranzito draudimas aktualus maršrutui per RU/BY."
+            review = True
+        if code == "DUAL_USE_LT" and route and route != "LT_EXTERNAL":
+            action = "Kodas yra DUAL USE LT sąraše; maršruto ribojimas aktualus išvežant per LT išorinį pasienį."
+            review = True
+        statuses.append({
+            "code": code,
+            "label": rule["label"],
+            "action": action,
+            "legal_basis": rule["legal_basis"] or "",
+            "technical_review": review,
+            "applicable": applicable,
+            "rule": rule,
+        })
+
+    if not statuses:
+        return _result(cn, [], matches, description, destination, route)
+    return _result(cn, statuses, matches, description, destination, route)
 
 
-def _result(cn, status, label, description, legal_basis, technical_review, matches, input_description, destination, route):
+def _result(cn, statuses, matches, input_description, destination, route):
+    non_dual = not statuses
+    label = "NON DUAL" if non_dual else " + ".join(s["label"] for s in statuses)
+    description = (
+        "Pagal šiuo metu patvirtintus ir į sistemą importuotus sąrašus papildomų statusų nenustatyta."
+        if non_dual else " | ".join(s["action"] for s in statuses)
+    )
+    legal_basis = " | ".join(dict.fromkeys(s["legal_basis"] for s in statuses if s["legal_basis"]))
     return {
-        "cn": cn, "status": status, "label": label, "description": description,
-        "legal_basis": legal_basis, "technical_review": technical_review,
-        "matches": matches, "input_description": input_description,
-        "destination": destination, "route": route,
-        "legal_snapshot": "Reglamentas (ES) Nr. 833/2014: konsoliduota redakcija 2026-07-17; stebimas pakeitimas 2026/1848",
-        "disclaimer": "Automatinė pirminė patikra pagal patvirtintus sistemos sąrašus. „ex“ kodams, VII priedo prekėms ir išimtims būtinas techninis bei teisinis vertinimas."
+        "cn": cn,
+        "status": "NON_DUAL" if non_dual else "MULTI",
+        "label": label,
+        "description": description,
+        "legal_basis": legal_basis,
+        "technical_review": any(s["technical_review"] for s in statuses),
+        "statuses": statuses,
+        "matches": matches,
+        "input_description": input_description,
+        "destination": destination,
+        "route": route,
+        "legal_snapshot": "Reglamentas (ES) Nr. 833/2014 ir Lietuvos nacionalinės kontrolės priemonės; šaltinių būsena tikrinama kasdien.",
+        "disclaimer": "Automatinė pirminė patikra. „ex“ kodams, VII priedo kontroliniams tekstams, išimtims ir galutiniam naudojimui būtinas techninis bei teisinis vertinimas.",
     }

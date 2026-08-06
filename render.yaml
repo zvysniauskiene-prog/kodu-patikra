@@ -1,16 +1,15 @@
 services:
   - type: web
-    name: cn-sankciju-tikrintuvas
+    name: kodu-patikra
     runtime: docker
-    plan: starter
+    plan: free
     autoDeploy: true
-    healthCheckPath: /health
     envVars:
       - key: ADMIN_TOKEN
         generateValue: true
-      - key: DATABASE_PATH
-        value: /var/data/app.db
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DAILY_UPDATE_HOUR_UTC
+        value: "2"
+      - key: PROJECT_RULES_API_URL
+        sync: false
+      - key: PROJECT_RULES_API_TOKEN
+        sync: false
