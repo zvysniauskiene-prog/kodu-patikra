@@ -1,0 +1,1 @@
+Flask ir gunicorn jau turi būti esamame requirements.txt. Werkzeug įdiegiama kartu su Flask.
