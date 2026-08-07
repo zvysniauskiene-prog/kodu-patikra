@@ -1,62 +1,36 @@
 
-# Kodų patikra — MANUFACTURERS taisyklių atnaujinimas BE LOGIN
+# DUAL USE LV taisyklių pataisa
 
-Šis paketas skirtas dabartinei veikiančiai `kodu-patikra` programai.
-Jis **neprideda prisijungimo**, nekeičia vartotojų, slaptažodžių ar Render Environment.
+Pagrindas: vartotojo failas `Dual use LV_Uzdraustas tranzitas_20 sankciju paketas(1).pdf`.
 
-## Ką įkelti į esamą GitHub repo
+## Taisyklės
 
-Leiskite pakeisti / pridėkite šiuos failus:
+### VII priedo B dalis
+Visi ten esantys KN kodai yra DUAL USE LV kandidatai.
+Tačiau CN koreliacija turi būti sutikrinta su konkrečiu `Control text`.
+Jei prekė atitinka Control text:
+`DUAL USE LV – tranzitas per RU draudžiamas`.
 
-- `data/manufacturers_rules.json`
-- `kodu_patikra/manufacturers.py`
-- `kodu_patikra/engine.py`
-- `tests/test_manufacturers.py`
+### XI priedas
+- Part A: KN `88`, bet tik prekėms, kurios faktiškai yra `Aircraft, spacecraft, and parts thereof`.
+- Part B/C/D normalūs kodai: DUAL USE LV tiesiogiai.
+- `ex` kodai: privaloma tikrinti aprašymo/paskirties ribą.
+  - ex 2710 19 83 tik hydraulic oils for usage in vehicles of Chapter 88.
+  - ex 2710 19 99 tik oils for use in aviation.
+  - ex 6813 20 00 tik brake discs/pads for aircraft.
+  - ex 8517 79 00 tik other parts related to aerials.
 
-**Nekeiskite** savo dabartinių:
-- `webapp.py`
-- `Dockerfile`
-- `templates/`
-- `static/`
-- `kodu_patikra/document_parser.py`
+### XX priedas
+Visi XX priedo jet fuel / additive kodai -> DUAL USE LV.
 
-Taip programa liks vieša kaip dabar, tik gaus atnaujintą MANUFACTURERS logiką.
-
-## Kas pataisyta
-
-- XXIII priedo kodai tikrinami hierarchiškai.
-- Jei XXIII priede yra visas skyrius `25`, tai visi `25...` kodai laikomi MANUFACTURERS.
-  Pavyzdžiai:
-  - `250220` → MANUFACTURERS
-  - `2502200000` → MANUFACTURERS
-  - `25059000` → MANUFACTURERS
-- Visa `26` grupė taip pat tikrinama kaip skyriaus lygio prefiksas.
-- Įtraukti XXIII priedo kodai pagal 2025/2033 ir 2026/506 pakeitimus.
-- Įdėtos `ex` taisyklės ir išimtys, kad programa aklai nežymėtų viso prefikso.
-
-## Kritiniai rezultatai
-
-- `250220` → MANUFACTURERS
-- `25059000` → MANUFACTURERS
-- `851821` → MANUFACTURERS
-- `8518220090` → MANUFACTURERS
-- `8519814150` → MANUFACTURERS
-- `8530800000` → MANUFACTURERS
-- `8543709099` → MANUFACTURERS (+ atskirai jūsų 7KP taisyklė)
-- `84223000` → MANUFACTURERS
-- `8471609050` → MANUFACTURERS
-- `8471800000` → NE MANUFACTURERS pagal XXIII `Ex 8471`
-- `8471709800` → NE MANUFACTURERS pagal XXIII `Ex 8471`
-- `8421210009` vandens filtravimo įranga → NE MANUFACTURERS pagal XXIII `Ex 8421`
-- `4016930000` → MANUFACTURERS
-- `7318240000` → MANUFACTURERS
+### XXXVII priedas
+Visi XXXVII priedo kodai -> DUAL USE LV tiesiogiai.
+Failo darbo versijoje įtrauktas ir `3403`.
 
 ## Diegimas
+Į GitHub pridėkite:
+- `data/dual_use_lv_rules.json`
+- `kodu_patikra/dual_use_lv.py`
+- `tests/test_dual_use_lv.py`
 
-1. Išarchyvuokite ZIP.
-2. GitHub repo įkelkite tik aukščiau išvardytus failus.
-3. `Commit changes`.
-4. Render paprastai persidiegs automatiškai.
-5. Jei ne: `Manual Deploy` → `Deploy latest commit`.
-
-Prisijungimo apsauga šiame pakete specialiai neįtraukta.
+Tada pagal `ENGINE_INTEGRATION.txt` papildykite dabartinį `kodu_patikra/engine.py`.

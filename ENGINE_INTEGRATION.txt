@@ -1,0 +1,25 @@
+
+Į esamą `kodu_patikra/engine.py` pridėkite:
+
+1) importą:
+from .dual_use_lv import check_dual_use_lv
+
+2) funkcijos `check_code()` pradžioje, po `hits=[]` ir `technical=[]`:
+
+dual = check_dual_use_lv(code, description)
+for h in dual["hits"]:
+    hits.append({
+        "status":"DUAL USE LV",
+        "source":h.get("group","DUAL USE LV"),
+        "description":h.get("description","DUAL USE LV – tranzitas per RU draudžiamas"),
+        "rule_code":h.get("rule_code","")
+    })
+technical.extend(dual["technical_review"])
+
+Svarbu:
+- DUAL USE LV prioritetas turi būti didesnis už MANUFACTURERS.
+- VII B koreliacijos kodas automatiškai nėra galutinis DUAL USE LV, kol nepatikrintas Control text.
+- XXXVII kodas yra tiesioginis DUAL USE LV.
+- XI normalūs kodai yra tiesioginis DUAL USE LV.
+- XI `ex` kodai tik po prekės aprašymo/paskirties patikros.
+- XI Part A `88` tik jei prekė realiai Aircraft, spacecraft, and parts thereof.
