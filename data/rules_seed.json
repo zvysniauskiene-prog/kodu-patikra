@@ -1,0 +1,102 @@
+{
+  "data_version": "2026-08-07",
+  "notes": [
+    "This seed contains confirmed operational rules and examples. Full legal lists should be refreshed/imported from official sources and company-maintained datasets.",
+    "Annex VII CN correlation is a screening aid only. A CN hit does NOT automatically create DUAL USE LV; the product must satisfy the Control text.",
+    "Annex VII Part B item that actually satisfies its Control text is DUAL USE LV: transit through Russia prohibited, subject to applicable legal exceptions/authorisations.",
+    "Annex XXIII -> MANUFACTURERS unless a stricter transit prohibition also applies.",
+    "7KP must be checked independently even when MANUFACTURERS applies."
+  ],
+  "legal_sources": [
+    {
+      "name": "Council Regulation (EU) No 833/2014",
+      "celex": "32014R0833",
+      "consolidated_known": "02014R0833-20260424",
+      "url": "https://eur-lex.europa.eu/eli/reg/2014/833"
+    },
+    {
+      "name": "Council Regulation (EU) 2026/506",
+      "celex": "32026R0506",
+      "date": "2026-04-23",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/506/oj/eng"
+    },
+    {
+      "name": "Council Regulation (EU) 2026/1805",
+      "celex": "32026R1805",
+      "date": "2026-07-16",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1805"
+    },
+    {
+      "name": "Council Regulation (EU) 2026/1848",
+      "celex": "32026R1848",
+      "date": "2026-07-23",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1848"
+    },
+    {
+      "name": "Regulation (EU) 2021/821",
+      "celex": "32021R0821",
+      "consolidated_known": "02021R0821-20251115",
+      "url": "https://eur-lex.europa.eu/eli/reg/2021/821"
+    }
+  ],
+  "manual_confirmed_rules": [
+    {
+      "code": "8518",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII"
+    },
+    {
+      "code": "8519",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII"
+    },
+    {
+      "code": "8530",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII"
+    },
+    {
+      "code": "8543",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII"
+    },
+    {
+      "code": "842230",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII"
+    },
+    {
+      "code": "842121",
+      "match": "prefix",
+      "status": "MANUFACTURERS",
+      "source": "833/2014 Annex XXIII / company rule confirmed in workflow"
+    },
+    {
+      "code": "8543709099",
+      "match": "exact",
+      "status": "7KP_CHECK",
+      "source": "Internal workflow rule"
+    },
+    {
+      "code": "8543709099",
+      "match": "exact",
+      "status": "ANNEX_VII_CANDIDATE",
+      "control_code": "X.A.I.003.d",
+      "control_text": "Pulse amplifiers, other than those specified in the CML or in Regulation (EU) 2021/821",
+      "source": "Annex VII correlation table"
+    },
+    {
+      "code": "847180",
+      "match": "prefix",
+      "status": "ANNEX_VII_CANDIDATE",
+      "control_code": "X.A.II.001.k",
+      "control_text": "Hybrid computers and electronic assemblies specially designed components containing qualifying analogue-to-digital converters",
+      "source": "Annex VII correlation table"
+    }
+  ]
+}

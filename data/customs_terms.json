@@ -1,0 +1,99 @@
+{
+  "ru": [
+    "Код ТН ВЭД ЕАЭС",
+    "Код ТН ВЭД",
+    "Код ТНВЭД",
+    "ТН ВЭД",
+    "ТНВЭД",
+    "Таможенный код",
+    "Товарный код",
+    "Код ГС",
+    "Код номенклатуры"
+  ],
+  "en": [
+    "HS Code",
+    "H.S. Code",
+    "Harmonized System Code",
+    "Harmonised System Code",
+    "Harmonized Code",
+    "Harmonised Code",
+    "Commodity Code",
+    "Tariff Code",
+    "Customs Tariff Code",
+    "CN Code",
+    "Combined Nomenclature Code",
+    "HTS Code",
+    "HTSUS",
+    "Customs Code",
+    "Customs Classification Code",
+    "Product Classification Code",
+    "TARIC Code",
+    "Schedule B Code",
+    "Schedule B Number",
+    "AHTN Code",
+    "ITC-HS Code",
+    "GCC Customs Tariff Code",
+    "Statistical Code",
+    "Statistical Suffix"
+  ],
+  "de": [
+    "Zolltarifnummer",
+    "Statistische Warennummer",
+    "HS-Code",
+    "HS Code",
+    "Harmonisiertes System",
+    "KN-Code",
+    "KN Code",
+    "Kombinierte Nomenklatur"
+  ],
+  "fr": [
+    "Code douanier",
+    "Position tarifaire",
+    "Code SH",
+    "Système Harmonisé",
+    "Systeme Harmonise",
+    "Code NC",
+    "Nomenclature Combinée",
+    "Nomenclature Combinee"
+  ],
+  "es": [
+    "Código arancelario",
+    "Codigo arancelario",
+    "Partida arancelaria",
+    "Código HS",
+    "Codigo HS",
+    "Sistema Armonizado"
+  ],
+  "it": [
+    "Codice doganale",
+    "Voce doganale",
+    "Codice HS",
+    "Sistema Armonizzato"
+  ],
+  "pl": [
+    "Kod taryfy celnej",
+    "Kod CN",
+    "Nomenklatura Scalona",
+    "Kod towaru",
+    "Kod HS"
+  ],
+  "lt": [
+    "Prekės kodas",
+    "Prekes kodas",
+    "Muitinės kodas",
+    "Muitines kodas",
+    "KN kodas",
+    "Kombinuotosios nomenklatūros kodas",
+    "Kombinuotosios nomenklaturos kodas"
+  ],
+  "nl": [
+    "Douanecode",
+    "Goederencode"
+  ],
+  "tr": [
+    "GTİP",
+    "GTIP",
+    "Gümrük Tarife İstatistik Pozisyonu",
+    "Gumruk Tarife Istatistik Pozisyonu"
+  ]
+}

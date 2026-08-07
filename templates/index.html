@@ -1,0 +1,112 @@
+\
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kodų patikra</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Kodų patikra</h1>
+      <p class="sub">Muitinės kodų patikra pagal DUAL USE LV, DUAL USE LT, MANUFACTURERS ir 7KP taisykles</p>
+    </div>
+    <div class="version">Taisyklių versija: 2026-08-07</div>
+  </header>
+
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+
+  <section class="card">
+    <h2>Vieno kodo patikra</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="single">
+      <div class="grid">
+        <label>Muitinės kodas
+          <input name="code" placeholder="pvz. 8543.70.9099" required>
+        </label>
+        <label>Prekės aprašymas / techniniai duomenys
+          <input name="description" placeholder="pvz. DJ Controller with speakers">
+        </label>
+      </div>
+      <button>Tikrinti</button>
+    </form>
+
+    {% if single_result %}
+      {% set r=single_result %}
+      <div class="result">
+        <h3>{{ r.code }} <span class="badge status-{{ r.primary_status|lower|replace(' ','-') }}">{{ r.primary_status }}</span></h3>
+        {% for h in r.hits %}
+          <div class="hit"><b>{{ h.status }}</b> — {{ h.description or h.source }} <small>{{ h.source }}</small></div>
+        {% endfor %}
+        {% for t in r.technical_review %}
+          <div class="technical"><b>VII priedo techninė patikra:</b> {{ t.control_code }} — {{ t.control_text }}<br>{{ t.message }}</div>
+        {% endfor %}
+        {% if r.non_dual %}<div class="hit green"><b>NON DUAL</b> — papildomų žymų pagal turimą bazę nerasta.</div>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Patikrinimas pagal dokumentą</h2>
+    <p class="muted">
+      Programa tikrina tik muitinės / prekių klasifikavimo kodus, aiškiai pažymėtus kaip
+      HS Code, Harmonized Code, Commodity Code, CN Code, TARIC Code, HTS Code,
+      TN VED / ТН ВЭД, GTİP, Zolltarifnummer, Code douanier, Código arancelario,
+      Codice doganale, Kod CN, Prekės kodas, Douanecode ar lygiaverčiu muitinės kodo lauku.
+      Artikulai, SKU, Material No., Invoice No., datos, kiekiai ir kiti skaičiai nėra tikrinami.
+    </p>
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="document">
+      <input type="file" name="file" accept=".pdf,.xlsx,.xlsm,.csv,.docx,.png,.jpg,.jpeg,.webp,.txt" required>
+      <button>Tikrinti dokumentą</button>
+    </form>
+
+    {% if document_results is not none %}
+      <p><b>Atpažinta muitinės kodų:</b> {{ document_results|length }}</p>
+      {% if document_results %}
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kodas</th><th>Atpažintas laukas</th><th>Pagrindinė žyma</th><th>Visos žymos / pastabos</th></tr></thead>
+        <tbody>
+        {% for r in document_results %}
+          <tr>
+            <td><b>{{ r.code }}</b></td>
+            <td>{{ r.detected_label }}</td>
+            <td><span class="badge status-{{ r.primary_status|lower|replace(' ','-') }}">{{ r.primary_status }}</span></td>
+            <td>
+              {% for h in r.hits %}<div><b>{{ h.status }}</b>: {{ h.description or h.source }}</div>{% endfor %}
+              {% for t in r.technical_review %}<div class="technical compact">{{ t.control_code }} — reikia Control text patikros</div>{% endfor %}
+              {% if r.non_dual %}NON DUAL{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      {% else %}
+      <div class="alert">Dokumente nerasta aiškiai muitinės kodo laukais pažymėtų kodų. Programa sąmoningai netikrina visų skaičių.</div>
+      {% endif %}
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Darbo taisyklės</h2>
+    <ol>
+      <li><b>DUAL USE LV:</b> tikrinami aiškūs tranzito draudimai ir VII priedas. VII koreliacijos CN sutapimas savaime nėra pakankamas — prekė turi atitikti Control text. VII B dalies faktiškai kontroliuojama prekė → tranzitas per RU draudžiamas.</li>
+      <li><b>MANUFACTURERS:</b> Reglamento 833/2014 XXIII priedo kodas → reikalinga gamintojo deklaracija, nebent kartu taikomas griežtesnis tranzito draudimas.</li>
+      <li><b>DUAL USE LT:</b> LT nacionalinis sąrašas / Nutarimas Nr. 512 → nevykstame per LT išorinį pasienį, kai taikoma.</li>
+      <li><b>7KP:</b> tikrinamas nepriklausomai; gali būti kartu su MANUFACTURERS. Veiksmas: customs@caspian.lt.</li>
+      <li><b>NON DUAL:</b> tik kai visos keturios patikros neigiamos.</li>
+    </ol>
+  </section>
+
+  <footer>
+    Duomenų šaltiniai turi būti periodiškai atnaujinami pagal EUR-Lex ir įmonės patvirtintas vidines lenteles.
+    {% if refresh %}<br>Paskutinė EUR-Lex metaduomenų patikra: {{ refresh.checked_at }}{% endif %}
+  </footer>
+</div>
+</body>
+</html>
