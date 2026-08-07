@@ -1,91 +1,116 @@
 
-import json, re
+import json
+import re
 from pathlib import Path
 
-DATA = json.loads((Path(__file__).resolve().parent.parent / "data" / "dual_use_lv_rules.json").read_text(encoding="utf-8"))
+DATA = json.loads(
+    (Path(__file__).resolve().parent.parent / "data" / "dual_use_lv_rules.json")
+    .read_text(encoding="utf-8")
+)
 
-def norm(v):
-    return re.sub(r"\D", "", v or "")
+def norm(value):
+    return re.sub(r"\D", "", value or "")
 
-def has_any(text, words):
-    t=(text or "").lower()
+def best_prefix(code, prefixes):
+    matches = [p for p in prefixes if code.startswith(norm(p))]
+    return max(matches, key=len) if matches else None
+
+def contains_any(text, words):
+    t = (text or "").lower()
     return any(w.lower() in t for w in words)
 
-def _prefix_hit(code, prefixes):
-    hits=[p for p in prefixes if code.startswith(norm(p))]
-    return max(hits, key=len) if hits else None
+def satisfies_groups(text, groups):
+    # Every group must have at least one matching keyword.
+    return all(contains_any(text, group) for group in groups)
 
 def check_dual_use_lv(code, description=""):
-    code=norm(code)
-    desc=description or ""
-    hits=[]
-    technical=[]
+    code = norm(code)
+    description = description or ""
+    hits = []
+    review = []
 
-    # VII B: every listed CN correlation is a DUAL USE LV candidate,
-    # but actual control text/technical scope must be satisfied.
-    g=DATA["groups"]["ANNEX_VII_PART_B"]
-    p=_prefix_hit(code,g["prefixes"])
+    # 1) ANNEX VII PART B — DIRECT
+    p = best_prefix(code, DATA["annex_vii_part_b"])
     if p:
-        technical.append({
-            "group":"ANNEX VII PART B",
-            "status":"DUAL USE LV REVIEW",
-            "rule_code":p,
-            "message":"Kodas yra VII priedo B dalies sąraše. Reikia patikrinti, ar konkreti prekė atitinka atitinkamą Control text; jei atitinka – DUAL USE LV, tranzitas per RU draudžiamas."
+        hits.append({
+            "status": "DUAL USE LV",
+            "group": "ANNEX VII PART B",
+            "rule_code": p,
+            "description": "DUAL USE LV – VII priedo B dalis – tranzitas per RU draudžiamas"
         })
 
-    # XI Part A - Chapter 88, only when goods are actually aircraft/spacecraft/parts thereof.
-    g=DATA["groups"]["ANNEX_XI_PART_A"]
-    if code.startswith("88"):
-        if has_any(desc,g["description_keywords"]):
-            hits.append({"status":"DUAL USE LV","group":"ANNEX XI PART A","rule_code":"88","description":g["message"]})
-        else:
-            technical.append({
-                "group":"ANNEX XI PART A","rule_code":"88",
-                "message":"KN 88 yra XI priedo A dalyje, tačiau reikia patvirtinti, kad prekė yra Aircraft, spacecraft, and parts thereof."
-            })
-
-    # XI normal
-    g=DATA["groups"]["ANNEX_XI_NORMAL"]
-    p=_prefix_hit(code,g["prefixes"])
-    if p:
-        hits.append({"status":"DUAL USE LV","group":"ANNEX XI","rule_code":p,"description":g["message"]})
-
-    # XI ex rules: only if description satisfies the ex scope.
-    for r in DATA["groups"]["ANNEX_XI_EX"]["rules"]:
-        if not code.startswith(norm(r["prefix"])):
-            continue
-        ok=True
-        if r.get("include_keywords") and not has_any(desc,r["include_keywords"]):
-            ok=False
-        if r.get("required_context_keywords") and not has_any(desc,r["required_context_keywords"]):
-            ok=False
-        if ok:
+    # 2) ANNEX XI PART A — chapter 88 only if actually aircraft/spacecraft/parts thereof
+    xi = DATA["annex_xi"]
+    if code.startswith(norm(xi["part_a_prefix"])):
+        if contains_any(description, xi["part_a_keywords"]):
             hits.append({
-                "status":"DUAL USE LV","group":"ANNEX XI EX","rule_code":r["prefix"],
-                "description":"DUAL USE LV – " + r["note"] + " – tranzitas per RU draudžiamas"
+                "status": "DUAL USE LV",
+                "group": "ANNEX XI PART A",
+                "rule_code": "88",
+                "description": "DUAL USE LV – XI priedo A dalis (Aircraft, spacecraft, and parts thereof) – tranzitas per RU draudžiamas"
             })
         else:
-            technical.append({
-                "group":"ANNEX XI EX","rule_code":r["prefix"],
-                "message":"Kodas yra XI priedo ex pozicijoje, bet reikia patikrinti prekės paskirtį/aprašymą: "+r["note"]
+            review.append({
+                "group": "ANNEX XI PART A",
+                "rule_code": "88",
+                "message": "KN 88 yra XI priedo A dalyje, tačiau DUAL USE LV taikoma tik jei prekė faktiškai yra Aircraft, spacecraft, and parts thereof."
             })
 
-    # XX
-    g=DATA["groups"]["ANNEX_XX"]
-    p=_prefix_hit(code,g["prefixes"])
+    # 3) ANNEX XI normal/direct codes
+    p = best_prefix(code, xi["normal"])
     if p:
-        hits.append({"status":"DUAL USE LV","group":"ANNEX XX","rule_code":p,"description":g["message"]})
+        hits.append({
+            "status": "DUAL USE LV",
+            "group": "ANNEX XI",
+            "rule_code": p,
+            "description": "DUAL USE LV – XI priedas – tranzitas per RU draudžiamas"
+        })
 
-    # XXXVII - direct transit prohibition
-    g=DATA["groups"]["ANNEX_XXXVII"]
-    p=_prefix_hit(code,g["prefixes"])
+    # 4) ANNEX XI ex entries
+    for rule in xi["ex"]:
+        if not code.startswith(norm(rule["prefix"])):
+            continue
+        if satisfies_groups(description, rule.get("required_all_groups", [])):
+            hits.append({
+                "status": "DUAL USE LV",
+                "group": "ANNEX XI EX",
+                "rule_code": rule["prefix"],
+                "description": f'DUAL USE LV – {rule["note"]} – tranzitas per RU draudžiamas'
+            })
+        else:
+            review.append({
+                "group": "ANNEX XI EX",
+                "rule_code": rule["prefix"],
+                "message": f'XI priedo ex pozicija. Reikia patikrinti paskirtį/aprašymą: {rule["note"]}'
+            })
+
+    # 5) ANNEX XX — DIRECT
+    p = best_prefix(code, DATA["annex_xx"])
     if p:
-        hits.append({"status":"DUAL USE LV","group":"ANNEX XXXVII","rule_code":p,"description":g["message"]})
+        hits.append({
+            "status": "DUAL USE LV",
+            "group": "ANNEX XX",
+            "rule_code": p,
+            "description": "DUAL USE LV – XX priedas – tranzitas per RU draudžiamas"
+        })
 
-    # dedup
-    out=[]; seen=set()
+    # 6) ANNEX XXXVII — DIRECT
+    p = best_prefix(code, DATA["annex_xxxvii"])
+    if p:
+        hits.append({
+            "status": "DUAL USE LV",
+            "group": "ANNEX XXXVII",
+            "rule_code": p,
+            "description": "DUAL USE LV – XXXVII priedas / 3k str. 1a d. – tranzitas per RU draudžiamas"
+        })
+
+    # deduplicate
+    dedup = []
+    seen = set()
     for h in hits:
-        k=(h["group"],h["rule_code"])
-        if k not in seen:
-            seen.add(k); out.append(h)
-    return {"hits":out,"technical_review":technical}
+        key = (h["group"], h["rule_code"])
+        if key not in seen:
+            seen.add(key)
+            dedup.append(h)
+
+    return {"hits": dedup, "technical_review": review}
