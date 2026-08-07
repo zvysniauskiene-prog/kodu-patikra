@@ -1,0 +1,60 @@
+{
+  "version": "2026-08-07",
+  "legal_basis": "LR Vyriausybės nutarimas Nr. 512, 2025-01-22 nutarimo Nr. 26 redakcija; galiojimas pratęstas Nr. 949 iki 2027-01-02",
+  "status": "DUAL USE LT",
+  "message": "DUAL USE LT – nevykstame per LT išorinį pasienį su ne ES valstybe",
+  "rules": [
+    {
+      "code": "271019",
+      "description": "Kitos alyvos"
+    },
+    {
+      "code": "3818",
+      "description": "Cheminiai elementai / junginiai su priedais, skirti naudoti elektronikoje"
+    },
+    {
+      "code": "6909",
+      "description": "Techninės paskirties keramikos dirbiniai"
+    },
+    {
+      "code": "84201081",
+      "description": "Ruloniniai laminavimo aparatai PCB gamybai"
+    },
+    {
+      "code": "8421",
+      "description": "Centrifugos; skysčių arba dujų filtravimo arba valymo mašinos ir aparatai; dalys, su nacionalinio sąrašo aprašymo ribomis"
+    },
+    {
+      "code": "84248940",
+      "description": "Mechaniniai išsvaidymo / purškimo įtaisai PCB gamybai"
+    },
+    {
+      "code": "84561110",
+      "description": "Lazerinės staklės PCB / elektronikos gamybai"
+    },
+    {
+      "code": "84798970",
+      "description": "Automatinės elektroninių komponentų išdėliojimo mašinos PCB mazgams"
+    },
+    {
+      "code": "8481",
+      "description": "Čiaupai, ventiliai, vožtuvai ir panašūs įtaisai"
+    },
+    {
+      "code": "8483",
+      "description": "Transmisijos velenai, guolių korpusai, pavaros, smagračiai, sankabos ir kt."
+    },
+    {
+      "code": "851810",
+      "description": "Mikrofonai ir jų stovai"
+    },
+    {
+      "code": "8524",
+      "description": "Plokščiųjų vaizduoklių moduliai"
+    },
+    {
+      "code": "8528",
+      "description": "Monitoriai, projektoriai ir televizijos signalo priėmimo aparatūra"
+    }
+  ]
+}
