@@ -20,3 +20,6 @@ footer{color:#667085;font-size:13px;padding:10px 2px 30px}
 .top-banner__inner strong{font-size:14px;letter-spacing:.01em}.top-banner__inner span{opacity:.82;text-align:right}
 .signature{margin-top:12px;font-weight:800;color:#344054;letter-spacing:.02em}
 @media(max-width:720px){.top-banner__inner{padding:10px 12px;flex-direction:column;align-items:flex-start;gap:3px}.top-banner__inner span{text-align:left}}
+
+.brand-lockup{display:flex;align-items:center;gap:12px}.brand-lockup img{display:block;width:170px;max-height:42px;object-fit:contain}.brand-lockup strong{white-space:nowrap}
+@media(max-width:720px){.brand-lockup{flex-wrap:wrap}.brand-lockup img{width:145px}}

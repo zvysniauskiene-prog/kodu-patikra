@@ -34,7 +34,13 @@
     "ITC-HS Code",
     "GCC Customs Tariff Code",
     "Statistical Code",
-    "Statistical Suffix"
+    "Statistical Suffix",
+    "Custom Code",
+    "Tariff No.",
+    "Tariff No",
+    "Tariff Number",
+    "Custom Tariff No.",
+    "Custom Tariff No"
   ],
   "de": [
     "Zolltarifnummer",
