@@ -6,8 +6,8 @@ def statuses(code, desc=""):
 
 def test_vii_b_candidate():
     r=statuses("8471800000","USB audio interface")
-    assert r["technical_review"]
-    assert any(x["group"]=="ANNEX VII PART B" for x in r["technical_review"])
+    assert any(x["group"]=="ANNEX VII PART B" for x in r["hits"])
+    assert any(x["group"]=="ANNEX VII PART A" for x in r["technical_review"])
 
 def test_xxxvii_direct():
     r=statuses("8421230000","fuel filter for internal combustion engine")

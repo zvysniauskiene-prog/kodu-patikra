@@ -128,9 +128,24 @@ def extract_xlsx(data: bytes) -> List[Dict]:
                 found.append({"code": code, "raw": raw, "label": label, "description": desc, "source_line": r_idx + 1})
     return found
 
+def _decode_text(data: bytes) -> str:
+    """Decode common office-export text encodings without failing hard."""
+    for encoding in ("utf-8-sig", "utf-16", "cp1257", "cp1252"):
+        try:
+            return data.decode(encoding)
+        except UnicodeDecodeError:
+            pass
+    return data.decode("utf-8", errors="replace")
+
 def extract_csv(data: bytes) -> List[Dict]:
-    text = data.decode("utf-8-sig", errors="replace")
-    rows = list(csv.reader(io.StringIO(text)))
+    text = _decode_text(data)
+    sample = text[:8192]
+    try:
+        dialect = csv.Sniffer().sniff(sample, delimiters=",;\t|")
+        reader = csv.reader(io.StringIO(text), dialect)
+    except csv.Error:
+        reader = csv.reader(io.StringIO(text))
+    rows = list(reader)
     if not rows:
         return []
     found = []
@@ -181,5 +196,5 @@ def parse_document(filename: str, data: bytes) -> List[Dict]:
     if ext in {".png",".jpg",".jpeg",".webp"}:
         return parse_text(extract_image(data))
     if ext in {".txt"}:
-        return parse_text(data.decode("utf-8", errors="replace"))
+        return parse_text(_decode_text(data))
     raise ValueError(f"Nepalaikomas failo formatas: {ext}")

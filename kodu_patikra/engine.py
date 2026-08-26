@@ -36,9 +36,14 @@ def check_code(code, description=""):
     for h in lv["hits"]:
         hits.append({
             "status":"DUAL USE LV",
+            "group":h.get("group","DUAL USE LV"),
             "source":h.get("group","DUAL USE LV"),
             "description":h.get("description","DUAL USE LV – tranzitas per RU draudžiamas"),
-            "rule_code":h.get("rule_code","")
+            "rule_code":h.get("rule_code",""),
+            "control_code":h.get("control_code",""),
+            "control_text":h.get("control_text",""),
+            "category":h.get("category",""),
+            "cn_text":h.get("cn_text","")
         })
     technical.extend(lv.get("technical_review", []))
 
@@ -72,28 +77,6 @@ def check_code(code, description=""):
                 "source":row.get("source","7KP dataset"),
                 "description":row.get("description","7KP – rašome customs@caspian.lt"),
                 "rule_code":rcode
-            })
-
-    # Confirmed workflow
-    if code_matches(code, "8543709099", "exact") and not any(h["status"]=="7KP" for h in hits):
-        hits.append({
-            "status":"7KP",
-            "source":"Vidinė Kodų patikros taisyklė",
-            "description":"7KP – rašome customs@caspian.lt",
-            "rule_code":"8543709099"
-        })
-
-    # Optional Annex VII correlation — trailing-zero aware.
-    for row in load_csv("annex_vii_full.csv"):
-        rcode = row.get("cn_code") or row.get("code") or ""
-        mode = (row.get("match") or "prefix").lower()
-        if code_matches(code, rcode, mode):
-            technical.append({
-                "group":"ANNEX VII CORRELATION",
-                "rule_code":rcode,
-                "control_code":row.get("control_code") or row.get("eu_code",""),
-                "control_text":row.get("control_text",""),
-                "message":"VII koreliacijos lentelė – papildoma Control text techninė patikra."
             })
 
     # Deduplicate

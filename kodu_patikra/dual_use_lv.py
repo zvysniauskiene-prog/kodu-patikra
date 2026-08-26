@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from .code_match import norm, code_matches
+from .annex_vii import classify_annex_vii
 
 DATA = json.loads(
     (Path(__file__).resolve().parent.parent / "data" / "dual_use_lv_rules.json")
@@ -23,13 +24,11 @@ def check_dual_use_lv(code, description=""):
     code=norm(code); description=description or ""
     hits=[]; review=[]
 
-    # VII B direct
-    p=best_match(code, DATA["annex_vii_part_b"])
-    if p:
-        hits.append({
-            "status":"DUAL USE LV","group":"ANNEX VII PART B","rule_code":p,
-            "description":"DUAL USE LV – VII priedo B dalis – tranzitas per RU draudžiamas"
-        })
+    # VII A+B correlation supplied with the project.
+    # Part A -> technical Control text review; Part B -> direct DUAL USE LV.
+    vii = classify_annex_vii(code, description)
+    hits.extend(vii["hits"])
+    review.extend(vii["technical_review"])
 
     # XI
     xi=DATA["annex_xi"]

@@ -2,23 +2,18 @@
 
 The application separates **program logic** from **legal datasets**.
 
-## Important
-The bundled seed is intentionally conservative. It contains rules and examples confirmed in the working instructions, but it is not a substitute for the complete current Annex lists.
+Bundled datasets used by the engine:
 
-For production, add/import the company-maintained datasets here:
+- `annex_vii_full.csv` — full code-bearing Annex VII correlation imported from the supplied 2024-02-01 table; columns: `cn_code,part,category,control_code,control_text,cn_text,date,match`. Part A is a Control-text screening correlation; Part B is a direct CN list.
+- `dual_use_lt_rules.json` — Lithuanian national controls used by the DUAL USE LT checker.
+- `dual_use_lv_rules.json` — other DUAL USE LV annex/transit rules outside the bundled VII A+B correlation module.
+- `manufacturers_rules.json` — MANUFACTURERS / Annex XXIII rules, including `ex` handling.
+- `7kp.csv` — company-approved 7KP rules bundled with this repository.
 
-- `annex_vii_full.csv` — columns: `cn_code,part,category,control_code,control_text`
-- `dual_use_lv.csv` — explicit transit-prohibited code/prefix records
-- `dual_use_lt.csv` — Lithuanian national controlled list
-- `manufacturers.csv` — Annex XXIII CN codes/prefixes (including `ex` metadata)
-- `7kp.csv` — internal 7KP list
+CSV matching uses `exact` or `prefix`; customs codes are normalized to digits and support omitted terminal-zero equivalence where appropriate.
 
-CSV minimum columns:
-`code,status,match,description,source,ex_flag`
+The app can refresh EUR-Lex metadata using:
 
-`match` may be `exact` or `prefix`.
-
-The app can also refresh EUR-Lex metadata and download official legal texts using:
 `python scripts/refresh_legal_data.py`
 
-Legal changes detected by automation must be reviewed before replacing production code lists.
+Automated legal-source changes must be reviewed before replacing production code lists. Annex VII Part A CN correlation alone does not establish technical control status unless an explicitly confirmed project rule evaluates the Control text.
