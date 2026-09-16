@@ -20,7 +20,10 @@
       <h1>Kodų patikra</h1>
       <p class="sub">Muitinės kodų patikra pagal DUAL USE LV, DUAL USE LT, VII A+B koreliaciją, MANUFACTURERS ir 7KP taisykles</p>
     </div>
-    <div class="version">Taisyklių versija: 2026-08-07</div>
+    <div class="header-tools">
+      <div class="version">Taisyklių versija: 2026-08-07</div>
+      {% if user %}<div class="user-box"><span>{{ user.email }}</span><a href="{{ url_for('logout') }}">Atsijungti</a></div>{% endif %}
+    </div>
   </header>
 
   {% if error %}<div class="alert error">{{ error }}</div>{% endif %}

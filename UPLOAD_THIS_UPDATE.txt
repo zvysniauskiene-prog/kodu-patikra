@@ -1,0 +1,22 @@
+GOOGLE LOGIN FIX
+
+Upload the CONTENTS of this folder to the ROOT of the existing GitHub repository.
+Replace existing files when GitHub asks.
+
+Included:
+- webapp.py                  -> active Flask app gets /login, /auth/google, /auth/google/callback, /logout
+- requirements.txt           -> adds Authlib dependency
+- kodu_patikra/auth.py       -> allowed-domain and login-required logic
+- templates/login.html       -> CASPIAN Google login page
+- templates/index.html       -> keeps current UI and shows logged-in email/logout
+- static/style.css           -> keeps current banner/logo/UI styles
+- tests/test_google_auth.py  -> regression test
+
+Required Render Environment variables:
+GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET
+GOOGLE_ALLOWED_DOMAINS=caspianlogistics.lt
+SECRET_KEY=<long random secret>
+
+Google authorized redirect URI:
+https://kodu-patikra-1.onrender.com/auth/google/callback

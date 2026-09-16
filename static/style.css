@@ -23,3 +23,5 @@ footer{color:#667085;font-size:13px;padding:10px 2px 30px}
 
 .brand-lockup{display:flex;align-items:center;gap:12px}.brand-lockup img{display:block;width:170px;max-height:42px;object-fit:contain}.brand-lockup strong{white-space:nowrap}
 @media(max-width:720px){.brand-lockup{flex-wrap:wrap}.brand-lockup img{width:145px}}
+
+.header-tools{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.user-box{display:flex;gap:10px;align-items:center;font-size:13px}.user-box span{color:#667085}.user-box a{color:#1d4ed8;text-decoration:none;font-weight:700}.user-box a:hover{text-decoration:underline}@media(max-width:700px){.header-tools{align-items:flex-start}.user-box{flex-wrap:wrap}}

@@ -1,16 +1,29 @@
-
-<!doctype html><html lang="lt"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prisijungimas — Kodų patikra</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f5f7fa;margin:0;min-height:100vh;display:grid;place-items:center}
-.card{width:min(420px,92vw);background:#fff;padding:28px;border-radius:16px;border:1px solid #e4e7ec;box-shadow:0 10px 30px #0001}
-label{display:grid;gap:7px;margin:14px 0;font-weight:600}input{padding:11px;border:1px solid #ccd2da;border-radius:8px}
-button{width:100%;padding:11px;border:0;border-radius:8px;background:#1f2937;color:#fff;font-weight:700}
-.err{background:#fee4e2;color:#912018;padding:10px;border-radius:8px}
-</style></head><body><div class="card">
-<h1>Kodų patikra</h1><p>Prisijunkite prie programos.</p>
-{% if error %}<div class="err">{{ error }}</div>{% endif %}
-<form method="post"><label>Vartotojo vardas<input name="username" required autofocus></label>
-<label>Slaptažodis<input type="password" name="password" required></label>
-<button>Prisijungti</button></form></div></body></html>
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prisijungimas — Kodų patikra</title>
+  <style>
+    *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0b1017;color:#eaf0f7;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+    .card{width:min(440px,94vw);background:#111923;padding:30px;border-radius:18px;border:1px solid #263241;box-shadow:0 18px 55px #0008;text-align:center}
+    .logo{width:210px;max-width:75%;height:auto;margin-bottom:12px}.sub{color:#aab7c5;line-height:1.5}.err{background:#3a1719;color:#ffd9d9;padding:12px;border-radius:9px;margin:16px 0;text-align:left}
+    .google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 16px;border:1px solid #d0d7de;border-radius:9px;background:#fff;color:#1f2328;font-weight:700;text-decoration:none;margin-top:18px}
+    .google.disabled{opacity:.55;pointer-events:none}.domains{font-size:12px;color:#8291a2;margin-top:14px}.note{font-size:12px;color:#8291a2;margin-top:18px;line-height:1.45}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="/static/caspian-logo.png" alt="Caspian Logistics">
+    <h1>Kodų patikra</h1>
+    <p class="sub">Prisijunkite su CASPIAN darbo Google paskyra.</p>
+    {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    <a class="google {% if not oauth_ready %}disabled{% endif %}" href="{{ url_for('google_login') }}">
+      <span>G</span><span>Prisijungti su Google</span>
+    </a>
+    {% if not oauth_ready %}<p class="note">Administratorius dar turi įrašyti Google OAuth raktus Render aplinkoje.</p>{% endif %}
+    <p class="domains">Leidžiami domenai: {{ allowed_domains|join(', ') }}</p>
+    <p class="note">Darbuotojo Google slaptažodis šiai sistemai neperduodamas ir joje nesaugomas.</p>
+  </div>
+</body>
+</html>
