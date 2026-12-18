@@ -30,6 +30,31 @@ def check_dual_use_lv(code, description=""):
     hits.extend(vii["hits"])
     review.extend(vii["technical_review"])
 
+    # X: all positions are ex. A code is a candidate, not confirmation of
+    # the controlled goods. Always preserve the separate technical review,
+    # including when another annex already gives a confirmed status.
+    for rule in DATA["annex_x"]:
+        prefix = rule["prefix"]
+        # Also flag a supplied 4/6-digit parent as incomplete, so an operator
+        # can refine it rather than overlook a potentially controlled subcode.
+        incomplete = len(code) in {4, 6} and prefix.startswith(code)
+        if not (code_matches(code, prefix, "prefix") or incomplete):
+            continue
+        review.append({
+            "group": "ANNEX X EX",
+            "rule_code": prefix,
+            "control_code": "ex " + prefix,
+            "control_text": "; ".join(rule["scope"]),
+            "message": (
+                "DUAL USE LV – X priedas – reikalinga papildoma patikra. "
+                "Papildomas tranzito per Rusiją draudimas taikomas tik X priede "
+                "aprašytoms prekėms ir technologijoms. Patikrinkite techninį "
+                "aprašymą, paskirtį, maršrutą ir galimas išimtis / leidimus "
+                "(833/2014, 3b str.). KN sutapimas savaime nėra draudimo patvirtinimas."
+                + (" Pateiktas trumpesnis kodas – patikslinkite 8 skaitmenų KN." if incomplete else "")
+            ),
+        })
+
     # XI
     xi=DATA["annex_xi"]
     if code.startswith(norm(xi["part_a_prefix"])):

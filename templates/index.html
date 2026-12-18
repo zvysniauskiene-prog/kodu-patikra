@@ -21,7 +21,7 @@
       <p class="sub">Muitinės kodų patikra pagal DUAL USE LV, DUAL USE LT, VII A+B koreliaciją, MANUFACTURERS ir 7KP taisykles</p>
     </div>
     <div class="header-tools">
-      <div class="version">Taisyklių versija: 2026-08-07</div>
+      <div class="version">DUAL USE LV atnaujinta: 2026-12-18</div>
       {% if user %}<div class="user-box"><span>{{ user.email }}</span><a href="{{ url_for('logout') }}">Atsijungti</a></div>{% endif %}
     </div>
   </header>
@@ -51,7 +51,15 @@
           <div class="hit"><b>{{ h.status }}</b> — {{ h.description or h.source }} <small>{{ h.source }}</small></div>
         {% endfor %}
         {% for t in r.technical_review %}
-          <div class="technical"><b>VII priedo {{ t.group|replace("ANNEX VII ", "") }} patikra:</b> {{ t.control_code }} — {{ t.control_text }}<br>{{ t.message }}</div>
+          <div class="technical">
+            {% if t.group == "ANNEX X EX" %}
+              <b>DUAL USE LV – X priedas – reikalinga papildoma patikra</b><br>
+              {{ t.control_code }} — {{ t.control_text }}<br>{{ t.message }}
+              <small><a href="https://eur-lex.europa.eu/eli/reg/2014/833" target="_blank" rel="noopener noreferrer">Reglamentas (ES) Nr. 833/2014, X priedas</a></small>
+            {% else %}
+              <b>{{ t.group }} – papildoma patikra:</b> {{ t.control_code }} — {{ t.control_text }}<br>{{ t.message }}
+            {% endif %}
+          </div>
         {% endfor %}
         {% if r.non_dual %}<div class="hit green"><b>NON DUAL</b> — papildomų žymų pagal turimą bazę nerasta.</div>{% endif %}
       </div>
@@ -87,7 +95,16 @@
             <td><span class="badge status-{{ r.primary_status|lower|replace(' ','-') }}">{{ r.primary_status }}</span></td>
             <td>
               {% for h in r.hits %}<div><b>{{ h.status }}</b>: {{ h.description or h.source }}</div>{% endfor %}
-              {% for t in r.technical_review %}<div class="technical compact">{{ t.control_code }} — reikia Control text patikros</div>{% endfor %}
+              {% for t in r.technical_review %}
+                <div class="technical compact">
+                  {% if t.group == "ANNEX X EX" %}
+                    <b>DUAL USE LV – X priedas – reikalinga papildoma patikra</b><br>
+                    {{ t.control_code }} — {{ t.control_text }}<br>{{ t.message }}
+                  {% else %}
+                    <b>{{ t.group }} – papildoma patikra:</b> {{ t.control_code }} — reikia Control text patikros
+                  {% endif %}
+                </div>
+              {% endfor %}
               {% if r.non_dual %}NON DUAL{% endif %}
             </td>
           </tr>
@@ -104,7 +121,7 @@
   <section class="card">
     <h2>Darbo taisyklės</h2>
     <ol>
-      <li><b>DUAL USE LV:</b> tikrinami aiškūs tranzito draudimai ir VII priedas. VII A dalies koreliacijos CN sutapimas savaime nėra pakankamas — prekė turi atitikti Control text. VII B dalies CN pozicijos žymimos tiesiogiai kaip DUAL USE LV pagal pateiktą B sąrašą.</li>
+      <li><b>DUAL USE LV:</b> tikrinami aiškūs tranzito draudimai ir VII priedas. VII A dalies koreliacijos CN sutapimas savaime nėra pakankamas — prekė turi atitikti Control text. VII B dalies CN pozicijos žymimos tiesiogiai kaip DUAL USE LV pagal pateiktą B sąrašą. X priedo ex kodams būtina papildoma techninė ir paskirties patikra: draudimas taikomas tik priede aprašytoms prekėms.</li>
       <li><b>MANUFACTURERS:</b> Reglamento 833/2014 XXIII priedo kodas → reikalinga gamintojo deklaracija, nebent kartu taikomas griežtesnis tranzito draudimas.</li>
       <li><b>DUAL USE LT:</b> LT nacionalinis sąrašas / Nutarimas Nr. 512 → nevykstame per LT išorinį pasienį, kai taikoma.</li>
       <li><b>7KP:</b> tikrinamas nepriklausomai; gali būti kartu su MANUFACTURERS. Veiksmas: customs@caspian.lt.</li>

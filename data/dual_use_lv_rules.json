@@ -1,24 +1,40 @@
 {
-  "version": "2026-08-07",
-  "source": "Dual use LV_Uzdraustas tranzitas_20 sankciju paketas(1).pdf",
+  "version": "2026-12-18",
+  "source": "Dual use LV- 22.pdf: Regulation (EU) No 833/2014, consolidated 24.07.2026 and amendments in Regulation (EU) 2026/2846, OJ 17.12.2026 (provided excerpts)",
   "notes": [
     "ANNEX VII Part B direct CN list -> DUAL USE LV.",
     "Separate Annex VII correlation table is only a technical screening aid and must not override this direct Part B list.",
     "ANNEX XI Part A code 88 applies only when goods are actually aircraft, spacecraft, or parts thereof.",
     "ANNEX XI ex rows apply only when description/use satisfies the ex scope.",
     "ANNEX XX direct codes -> DUAL USE LV.",
-    "ANNEX XXXVII direct codes -> DUAL USE LV."
+    "ANNEX XXXVII direct codes -> DUAL USE LV.",
+    "ANNEX X: all ex codes from consolidated Annex X, supplied PDF p. 11 (OJ p. 508), serve as mandatory scope/technical review, not automatic prohibition.",
+    "Use the current annex_vii_part_b list here for direct CN matching; the 2024 correlation CSV is historical and its Part B is not authoritative."
   ],
   "annex_vii_part_b": [
-    "7017",
     "261000",
+    "28045010",
     "281910",
     "281990",
+    "28258000",
+    "28291100",
+    "28291900",
     "282990",
+    "284920",
+    "284990",
     "381800",
+    "39121100",
+    "39121200",
     "391239",
     "470610",
+    "7017",
+    "76031000",
+    "76032000",
+    "81032000",
+    "81033000",
+    "81039100",
     "810399",
+    "81043000",
     "811221",
     "811222",
     "811229",
@@ -26,6 +42,7 @@
     "811249",
     "811292",
     "811299",
+    "82055980",
     "845611",
     "845630",
     "845650",
@@ -36,12 +53,16 @@
     "846610",
     "846693",
     "847150",
+    "84717098",
     "847180",
     "848210",
     "848220",
     "848230",
+    "84824000",
     "848250",
     "848291",
+    "84834030",
+    "84849000",
     "848520",
     "848530",
     "848590",
@@ -62,6 +83,7 @@
     "853221",
     "853222",
     "853224",
+    "853229",
     "853321",
     "853340",
     "853400",
@@ -86,6 +108,9 @@
     "854239",
     "854290",
     "854320",
+    "85437002",
+    "85437004",
+    "85437030",
     "854800",
     "880730",
     "900630",
@@ -94,35 +119,15 @@
     "901380",
     "901420",
     "901480",
+    "90151000",
     "902519",
     "902750",
     "903020",
     "903032",
     "903039",
     "903082",
-    "903210",
-    "28045010",
-    "28258000",
-    "28291100",
-    "28291900",
-    "39121100",
-    "39121200",
-    "76031000",
-    "76032000",
-    "81032000",
-    "81033000",
-    "81039100",
-    "81043000",
-    "82055980",
-    "84717098",
-    "84824000",
-    "84834030",
-    "84849000",
-    "85437002",
-    "85437004",
-    "85437030",
-    "90151000",
-    "90318020"
+    "90318020",
+    "903210"
   ],
   "annex_xi": {
     "part_a_prefix": "88",
@@ -240,18 +245,25 @@
   ],
   "annex_xxxvii": [
     "3403",
-    "8460",
-    "9024",
     "381190",
     "381512",
     "721921",
     "722540",
+    "730424",
     "730429",
+    "730611",
     "730890",
     "731100",
+    "840219",
     "840999",
+    "841181",
+    "841182",
     "841221",
     "841350",
+    "841360",
+    "841381",
+    "841480",
+    "841780",
     "841950",
     "841989",
     "841990",
@@ -262,6 +274,7 @@
     "842959",
     "843139",
     "845630",
+    "8460",
     "846620",
     "846729",
     "847130",
@@ -280,6 +293,112 @@
     "870510",
     "870899",
     "871639",
-    "871690"
+    "871690",
+    "9024"
+  ],
+  "annex_x": [
+    {
+      "prefix": "84141081",
+      "scope": [
+        "Kriogeniniai siurbliai LNG procese"
+      ]
+    },
+    {
+      "prefix": "84186900",
+      "scope": [
+        "Technologiniai įrenginiai dujoms aušinti LNG procese"
+      ]
+    },
+    {
+      "prefix": "84194000",
+      "scope": [
+        "Žalios naftos atmosferinio-vakuuminio distiliavimo įrenginiai (angl. CDU)",
+        "Technologiniai įrenginiai angliavandeniliams atskirti ir frakcionuoti LNG procese"
+      ]
+    },
+    {
+      "prefix": "84195020",
+      "scope": [
+        "Šaltdėžės LNG procese",
+        "Kriogeniniai šilumokaičiai LNG procese"
+      ]
+    },
+    {
+      "prefix": "84195080",
+      "scope": [
+        "Šaltdėžės LNG procese",
+        "Kriogeniniai šilumokaičiai LNG procese"
+      ]
+    },
+    {
+      "prefix": "84196000",
+      "scope": [
+        "Technologiniai įrenginiai gamtinėms dujoms skystinti",
+        "Vandenilio regeneravimo ir gryninimo technologija",
+        "Naftos perdirbimo gamyklų dujinio kuro apdorojimo ir sieros regeneravimo technologija (įskaitant šlapiojo dujų valymo aminais įrenginius, sieros gavybos įrenginius, liekamųjų dujų apdorojimo įrenginius)"
+      ]
+    },
+    {
+      "prefix": "84198910",
+      "scope": [
+        "Aušyklos ir panašūs tiesioginio aušinimo įrenginiai (be skiriamosios sienelės), veikiantys naudojant uždaroje sistemoje cirkuliuojantį vandenį, suprojektuoti naudoti su šiame priede išvardytomis technologijomis"
+      ]
+    },
+    {
+      "prefix": "84198998",
+      "scope": [
+        "Vandenilio regeneravimo ir gryninimo technologija",
+        "Naftos perdirbimo gamyklų dujinio kuro apdorojimo ir sieros regeneravimo technologija (įskaitant šlapiojo dujų valymo aminais įrenginius, sieros gavybos įrenginius, liekamųjų dujų apdorojimo įrenginius)",
+        "Alkilinimo ir izomerizavimo įrenginiai",
+        "Aromatinių angliavandenilių gamybos įrenginiai",
+        "Katalizinio riformingo / krekingo įrenginiai",
+        "Lėtojo koksavimo įrenginiai",
+        "Lanksčiojo koksavimo įrenginiai",
+        "Hidrokrekingo reaktoriai",
+        "Hidrokrekingo reaktorių korpusai",
+        "Vandenilio gamybos technologija",
+        "Hidrovalymo technologija / įrenginiai",
+        "Pirminio benzino izomerizavimo įrenginiai",
+        "Polimerizavimo įrenginiai",
+        "Sieros gamybos įrenginiai",
+        "Sulfato rūgšties alkilinimo ir sulfato rūgšties regeneravimo įrenginiai",
+        "Terminio krekingo įrenginiai",
+        "[Tolueno ir sunkiųjų aromatinių junginių] transalkilinimo įrenginiai",
+        "Visbrekingo įrenginiai",
+        "Vakuuminio gazolio hidrokrekingo įrenginiai"
+      ]
+    },
+    {
+      "prefix": "84213915",
+      "scope": [
+        "Vandenilio regeneravimo ir gryninimo technologija"
+      ]
+    },
+    {
+      "prefix": "84213925",
+      "scope": [
+        "Vandenilio regeneravimo ir gryninimo technologija"
+      ]
+    },
+    {
+      "prefix": "84213935",
+      "scope": [
+        "Vandenilio regeneravimo ir gryninimo technologija",
+        "Naftos perdirbimo gamyklų dujinio kuro apdorojimo ir sieros regeneravimo technologija (įskaitant šlapiojo dujų valymo aminais įrenginius, sieros gavybos įrenginius, liekamųjų dujų apdorojimo įrenginius)"
+      ]
+    },
+    {
+      "prefix": "84213985",
+      "scope": [
+        "Vandenilio regeneravimo ir gryninimo technologija",
+        "Naftos perdirbimo gamyklų dujinio kuro apdorojimo ir sieros regeneravimo technologija (įskaitant šlapiojo dujų valymo aminais įrenginius, sieros gavybos įrenginius, liekamųjų dujų apdorojimo įrenginius)"
+      ]
+    },
+    {
+      "prefix": "84798997",
+      "scope": [
+        "Deasfaltizavimo tirpikliais įrenginiai"
+      ]
+    }
   ]
 }
